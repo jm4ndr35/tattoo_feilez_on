@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feilez_On — Panel de Administración</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/admin.css">
+</head>
+
+<body>
+
+    <!-- ══════ LOGIN SCREEN ══════ -->
+    <div class="admin-login" id="admin-login">
+        <div class="login-card glass-card">
+            <div class="login-logo">FEILEZ_ON</div>
+            <h2>Panel Admin</h2>
+            <div class="form-group">
+                <label for="admin-user">Usuario</label>
+                <input type="text" id="admin-user" placeholder="admin">
+            </div>
+            <div class="form-group">
+                <label for="admin-pass">Contraseña</label>
+                <input type="password" id="admin-pass" placeholder="••••••••">
+            </div>
+            <button class="btn btn-primary" id="admin-login-btn" style="width:100%;">Ingresar</button>
+            <p class="login-error" id="login-error"
+                style="display:none; color:#ff4444; margin-top:var(--space-md); font-size:var(--fs-small);">Credenciales
+                incorrectas</p>
+            <p style="color:var(--text-muted); font-size:var(--fs-xs); margin-top:var(--space-lg); text-align:center;">
+                Usuario: admin / Contraseña: feilez2026</p>
+        </div>
+    </div>
+
+    <!-- ══════ ADMIN DASHBOARD ══════ -->
+    <div class="admin-dashboard" id="admin-dashboard" style="display:none;">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="container" style="display:flex; align-items:center; justify-content:space-between;">
+                <a href="/" class="nav-logo">FEILEZ_ON <span
+                        style="font-size:var(--fs-xs); color:var(--text-muted); -webkit-text-fill-color:var(--text-muted);">ADMIN</span></a>
+                <div style="display:flex; gap:var(--space-md); align-items:center;">
+                    <a href="/" class="btn btn-ghost" style="font-size:var(--fs-xs);">← Ver Sitio</a>
+                    <button class="btn btn-outline" id="admin-logout" style="font-size:var(--fs-xs);">Cerrar
+                        Sesión</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="appointments">📅 Citas</button>
+            <button class="admin-tab" data-tab="gallery">🖼️ Galería</button>
+            <button class="admin-tab" data-tab="schedule">⏰ Horarios</button>
+        </div>
+
+        <!-- Content -->
+        <div class="admin-content container">
+
+            <!-- Appointments Tab -->
+            <div class="admin-panel active" id="panel-appointments">
+                <div class="panel-header">
+                    <h2>Citas Agendadas</h2>
+                    <div class="panel-actions">
+                        <select id="filter-status">
+                            <option value="all">Todas</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="confirmada">Confirmadas</option>
+                            <option value="completada">Completadas</option>
+                            <option value="cancelada">Canceladas</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="appointments-list" id="appointments-list">
+                    <p style="text-align:center; color:var(--text-muted); padding:var(--space-2xl);">No hay citas
+                        agendadas aún.</p>
+                </div>
+            </div>
+
+            <!-- Gallery Tab -->
+            <div class="admin-panel" id="panel-gallery">
+                <div class="panel-header">
+                    <h2>Gestión de Galería</h2>
+                    <button class="btn btn-primary" id="add-photo-btn" style="font-size:var(--fs-xs);">+ Agregar
+                        Foto</button>
+                </div>
+                <div class="admin-gallery-grid" id="admin-gallery-grid"></div>
+            </div>
+
+            <!-- Schedule Tab -->
+            <div class="admin-panel" id="panel-schedule">
+                <div class="panel-header">
+                    <h2>Configurar Horarios</h2>
+                </div>
+                <div class="schedule-config">
+                    <div class="schedule-day" data-day="lunes">
+                        <label><input type="checkbox" checked> <span>Lunes</span></label>
+                        <div class="schedule-hours">
+                            <input type="time" value="09:00"> a <input type="time" value="18:00">
+                        </div>
+                    </div>
+                    <div class="schedule-day" data-day="martes">
+                        <label><input type="checkbox" checked> <span>Martes</span></label>
+                        <div class="schedule-hours">
+                            <input type="time" value="09:00"> a <input type="time" value="18:00">
+                        </div>
+                    </div>
+                    <div class="schedule-day" data-day="miercoles">
+                        <label><input type="checkbox" checked> <span>Miércoles</span></label>
+                        <div class="schedule-hours">
+                            <input type="time" value="09:00"> a <input type="time" value="18:00">
+                        </div>
+                    </div>
+                    <div class="schedule-day" data-day="jueves">
+                        <label><input type="checkbox" checked> <span>Jueves</span></label>
+                        <div class="schedule-hours">
+                            <input type="time" value="09:00"> a <input type="time" value="18:00">
+                        </div>
+                    </div>
+                    <div class="schedule-day" data-day="viernes">
+                        <label><input type="checkbox" checked> <span>Viernes</span></label>
+                        <div class="schedule-hours">
+                            <input type="time" value="09:00"> a <input type="time" value="18:00">
+                        </div>
+                    </div>
+                    <div class="schedule-day" data-day="sabado">
+                        <label><input type="checkbox" checked> <span>Sábado</span></label>
+                        <div class="schedule-hours">
+                            <input type="time" value="10:00"> a <input type="time" value="15:00">
+                        </div>
+                    </div>
+                    <div class="schedule-day" data-day="domingo">
+                        <label><input type="checkbox"> <span>Domingo</span></label>
+                        <div class="schedule-hours">
+                            <input type="time" value="00:00" disabled> a <input type="time" value="00:00" disabled>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="save-schedule" style="margin-top:var(--space-lg);">Guardar
+                        Horarios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/admin.js"></script>
+</body>
+
+</html>

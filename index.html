@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feilez_On — Estudio de Tatuajes Premium</title>
+    <meta name="description"
+        content="Feilez_On: Estudio profesional de tatuajes. Explora nuestro portafolio de tatuajes artísticos y agenda tu cita fácilmente. Especialistas en realismo, blackwork y diseños personalizados.">
+    <meta name="keywords"
+        content="tatuajes, tattoo studio, Feilez_On, tatuajes realismo, blackwork, estudio de tatuajes, Alejandro Fernández">
+    <meta property="og:title" content="Feilez_On — Estudio de Tatuajes Premium">
+    <meta property="og:description"
+        content="Arte que se lleva en la piel. Explora nuestro portafolio y agenda tu cita.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+
+<body>
+
+    <!-- ══════ LOADING SCREEN ══════ -->
+    <div id="loading-screen">
+        <div class="ink-blob"></div>
+        <p class="loading-text">FEILEZ_ON</p>
+    </div>
+
+    <!-- ══════ LOCAL FILE WARNING ══════ -->
+    <script>
+        if (window.location.protocol === 'file:') {
+            document.addEventListener("DOMContentLoaded", () => {
+                const loader = document.getElementById('loading-screen');
+                if (loader) loader.style.display = 'none';
+                
+                const warning = document.createElement('div');
+                warning.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,10,15,0.98);color:white;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Inter',sans-serif;text-align:center;padding:2rem;backdrop-filter:blur(10px);";
+                warning.innerHTML = `
+                    <h2 style="color:var(--accent-cyan);margin-bottom:1rem;font-size:clamp(1.5rem, 4vw, 2.5rem);font-family:'Bebas Neue',sans-serif;letter-spacing:2px;">⚠️ Requiere un Servidor Local</h2>
+                    <p style="max-width:600px;line-height:1.6;font-size:1.1rem;color:var(--text-secondary);">Debido a las políticas de seguridad de tu navegador, los módulos de JavaScript modernos no pueden ejecutarse directamente abriendo el archivo local (haciendo doble clic).</p>
+                    <div style="margin-top:2rem;background:rgba(255,255,255,0.03);padding:2rem;border-radius:16px;border:1px solid rgba(255,255,255,0.1);text-align:left;max-width:600px;box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+                        <h3 style="color:white;margin-bottom:1rem;font-size:1.2rem;">💡 Pasos para solucionarlo:</h3>
+                        <ol style="color:var(--text-muted);line-height:1.8;padding-left:1.5rem;font-size:1rem;">
+                            <li>Abre este proyecto en <strong>Visual Studio Code</strong>.</li>
+                            <li>Asegúrate de tener instalada la extensión <strong>Live Server</strong>.</li>
+                            <li>Ve a tus archivos, haz clic derecho sobre <code>index.html</code>.</li>
+                            <li>Selecciona <strong>"Open with Live Server"</strong>.</li>
+                        </ol>
+                    </div>
+                `;
+                document.body.appendChild(warning);
+            });
+        }
+    </script>
+
+    <!-- ══════ CUSTOM CURSOR ══════ -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+
+    <!-- ══════ NAVBAR ══════ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#home" class="nav-logo">FEILEZ_ON</a>
+            <div class="nav-links" id="nav-links">
+                <a href="#home">Inicio</a>
+                <a href="#portfolio">Portafolio</a>
+                <a href="#about">Nosotros</a>
+                <a href="#testimonials">Reseñas</a>
+                <a href="#booking" class="nav-cta">Reservar Cita</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══════ MOBILE NAV ══════ -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="#home">Inicio</a>
+        <a href="#portfolio">Portafolio</a>
+        <a href="#about">Nosotros</a>
+        <a href="#testimonials">Reseñas</a>
+        <a href="#booking">Reservar Cita</a>
+    </div>
+
+    <!-- ══════ HERO ══════ -->
+    <section class="hero section" id="home">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-badge">✦ ESTUDIO DE TATUAJES PREMIUM ✦</span>
+            <h1 class="hero-title">
+                <span class="title-line title-accent">Feilez_On</span>
+                <span class="title-line"
+                    style="font-size:clamp(1rem,3vw,1.8rem); letter-spacing:6px; color:var(--text-secondary); font-weight:300; margin-top:0.5rem;">Arte
+                    que se lleva en la piel</span>
+            </h1>
+            <p class="hero-subtitle">Tatuajes únicos con pasión y precisión</p>
+            <div class="hero-cta">
+                <a href="#booking" class="btn btn-primary">⚡ Reservar Cita</a>
+                <a href="#portfolio" class="btn btn-outline">Ver Portafolio</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ══════ FEATURED TATTOOS ══════ -->
+    <section class="featured section" id="featured">
+        <div class="container">
+            <h2 class="section-title reveal"><span>Trabajos Destacados</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">Cada tatuaje es una obra de arte única, creada con
+                dedicación y maestría</p>
+            <div class="featured-grid">
+                <div class="featured-card reveal reveal-delay-1">
+                    <video src="./IMG/Tiger.mp4" autoplay loop muted playsinline
+                        style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+                    <div class="card-overlay">
+                        <h3>Tigre Realista</h3>
+                        <p>Realismo · Detalles</p>
+                    </div>
+                </div>
+                <div class="featured-card reveal reveal-delay-2">
+                    <video src="./IMG/Face.mp4" autoplay loop muted playsinline
+                        style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+                    <div class="card-overlay">
+                        <h3>Retrato Realista</h3>
+                        <p>Realismo · Blackwork</p>
+                    </div>
+                </div>
+                <div class="featured-card reveal reveal-delay-3">
+                    <video src="./IMG/Plas.mp4" autoplay loop muted playsinline
+                        style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+                    <div class="card-overlay">
+                        <h3>Obra Única</h3>
+                        <p>Diseño Personalizado</p>
+                    </div>
+                </div>
+            </div>
+            <div class="featured-cta reveal">
+                <a href="#portfolio" class="btn btn-outline">Ver Portafolio Completo →</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="glow-line"></div>
+
+    <!-- ══════ PORTFOLIO ══════ -->
+    <section class="section" id="portfolio">
+        <div class="container">
+            <h2 class="section-title reveal"><span>Portafolio</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">Explora nuestra colección de tatuajes artísticos</p>
+            <div class="portfolio-filters reveal reveal-delay-2" id="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="realismo">Realismo</button>
+                <button class="filter-btn" data-filter="blackwork">Blackwork</button>
+                <button class="filter-btn" data-filter="minimalista">Minimalista</button>
+                <button class="filter-btn" data-filter="personalizado">Personalizado</button>
+            </div>
+            <div class="portfolio-grid" id="portfolio-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <div class="glow-line"></div>
+
+    <!-- ══════ BOOKING ══════ -->
+    <section class="booking section" id="booking">
+        <div class="container">
+            <h2 class="section-title reveal"><span>Reserva tu Cita</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">Agenda en menos de 60 segundos y comienza tu próxima obra
+                de arte</p>
+
+            <div class="booking-container glass-card" style="padding:var(--space-2xl);">
+                <!-- Progress -->
+                <div class="booking-progress" id="booking-progress">
+                    <div class="progress-step active" data-step="1">
+                        <span class="step-num">1</span>
+                        <span>Estilo</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <span class="step-num">2</span>
+                        <span>Datos</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3">
+                        <span class="step-num">3</span>
+                        <span>Fecha</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="4">
+                        <span class="step-num">4</span>
+                        <span>Detalle</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Style -->
+                <div class="booking-step active" data-step="1">
+                    <h3
+                        style="font-family:var(--font-heading); font-size:var(--fs-h3); letter-spacing:2px; margin-bottom:var(--space-lg);">
+                        ¿Qué estilo te interesa?</h3>
+                    <div class="style-grid" id="style-grid">
+                        <div class="style-option" data-style="Realismo">
+                            <div class="style-icon">🎨</div>
+                            <div class="style-name">Realismo</div>
+                        </div>
+                        <div class="style-option" data-style="Blackwork">
+                            <div class="style-icon">◼️</div>
+                            <div class="style-name">Blackwork</div>
+                        </div>
+                        <div class="style-option" data-style="Minimalista">
+                            <div class="style-icon">✨</div>
+                            <div class="style-name">Minimalista</div>
+                        </div>
+                        <div class="style-option" data-style="Tradicional">
+                            <div class="style-icon">⚓</div>
+                            <div class="style-name">Tradicional</div>
+                        </div>
+                        <div class="style-option" data-style="Personalizado">
+                            <div class="style-icon">🖊️</div>
+                            <div class="style-name">Personalizado</div>
+                        </div>
+                    </div>
+                    <div class="booking-nav">
+                        <div></div>
+                        <button class="btn btn-primary" id="step1-next" disabled>Siguiente →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Personal Info -->
+                <div class="booking-step" data-step="2">
+                    <h3
+                        style="font-family:var(--font-heading); font-size:var(--fs-h3); letter-spacing:2px; margin-bottom:var(--space-lg);">
+                        Tus datos</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-name">Nombre completo *</label>
+                            <input type="text" id="booking-name" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-whatsapp">WhatsApp *</label>
+                            <input type="tel" id="booking-whatsapp" placeholder="+57 300 000 0000" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-email">Email</label>
+                        <input type="email" id="booking-email" placeholder="tu@email.com">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-size">Tamaño aproximado</label>
+                            <select id="booking-size">
+                                <option value="">Seleccionar</option>
+                                <option value="pequeno">Pequeño (3-5 cm)</option>
+                                <option value="mediano">Mediano (5-15 cm)</option>
+                                <option value="grande">Grande (15-30 cm)</option>
+                                <option value="extragrande">Extra Grande (+30 cm)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-location">Ubicación en el cuerpo</label>
+                            <select id="booking-location">
+                                <option value="">Seleccionar</option>
+                                <option value="brazo">Brazo</option>
+                                <option value="antebrazo">Antebrazo</option>
+                                <option value="pierna">Pierna</option>
+                                <option value="espalda">Espalda</option>
+                                <option value="pecho">Pecho</option>
+                                <option value="cuello">Cuello</option>
+                                <option value="mano">Mano</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="booking-nav">
+                        <button class="btn btn-ghost" data-prev="1">← Atrás</button>
+                        <button class="btn btn-primary" id="step2-next">Siguiente →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Date/Time -->
+                <div class="booking-step" data-step="3">
+                    <h3
+                        style="font-family:var(--font-heading); font-size:var(--fs-h3); letter-spacing:2px; margin-bottom:var(--space-lg);">
+                        Elige fecha y hora</h3>
+                    <div class="form-group">
+                        <label for="booking-date">Fecha *</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Hora disponible *</label>
+                        <div class="time-slots" id="time-slots">
+                            <div class="time-slot" data-time="09:00">09:00</div>
+                            <div class="time-slot" data-time="10:00">10:00</div>
+                            <div class="time-slot" data-time="11:00">11:00</div>
+                            <div class="time-slot" data-time="12:00">12:00</div>
+                            <div class="time-slot" data-time="14:00">14:00</div>
+                            <div class="time-slot" data-time="15:00">15:00</div>
+                            <div class="time-slot" data-time="16:00">16:00</div>
+                            <div class="time-slot" data-time="17:00">17:00</div>
+                            <div class="time-slot" data-time="18:00">18:00</div>
+                        </div>
+                    </div>
+                    <div class="booking-nav">
+                        <button class="btn btn-ghost" data-prev="2">← Atrás</button>
+                        <button class="btn btn-primary" id="step3-next">Siguiente →</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Details & Reference -->
+                <div class="booking-step" data-step="4">
+                    <h3
+                        style="font-family:var(--font-heading); font-size:var(--fs-h3); letter-spacing:2px; margin-bottom:var(--space-lg);">
+                        Describe tu idea</h3>
+                    <div class="form-group">
+                        <label for="booking-idea">Descripción de tu tatuaje</label>
+                        <textarea id="booking-idea"
+                            placeholder="Cuéntanos sobre el diseño que tienes en mente..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Imagen de referencia (opcional)</label>
+                        <div class="file-upload" id="file-upload">
+                            <input type="file" id="booking-file" accept="image/*">
+                            <div class="upload-icon">📁</div>
+                            <p>Arrastra o haz clic para subir una imagen</p>
+                            <img class="upload-preview" id="upload-preview" alt="Preview">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-comments">Comentarios adicionales</label>
+                        <textarea id="booking-comments" placeholder="¿Algo que debamos saber?"
+                            style="min-height:60px;"></textarea>
+                    </div>
+                    <div class="booking-nav">
+                        <button class="btn btn-ghost" data-prev="3">← Atrás</button>
+                        <button class="btn btn-primary" id="submit-booking">✓ Confirmar Cita</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="glow-line"></div>
+
+    <!-- ══════ ABOUT ══════ -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title reveal"><span>Sobre Nosotros</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">Donde el arte cobra vida sobre la piel</p>
+
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <img src="./IMG/photo122.jpg" alt="Estudio Feilez_On" loading="lazy"
+                        style="border-radius: var(--radius-md); border: 1px solid var(--border-subtle); display: block; width: 100%;">
+                </div>
+                <div class="about-text reveal reveal-delay-2">
+                    <h3>Somos <span style="color:var(--accent-cyan)">Feilez_On</span></h3>
+                    <p>Nacimos de la pasión por el arte y la expresión personal. En nuestro estudio, cada trazo cuenta
+                        una historia y cada diseño es único, porque creemos que tu tatuaje debe ser tan especial como
+                        tú.</p>
+                    <p>Con años de experiencia y un compromiso inquebrantable con la calidad, transformamos ideas en
+                        obras de arte permanentes. Utilizamos las mejores tintas y equipos de última generación en un
+                        ambiente seguro y profesional.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Tatuajes</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5+</div>
+                            <div class="stat-label">Años Exp.</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Satisfacción</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artist -->
+            <div class="artist-card glass-card reveal">
+                <img src="./IMG/photo120.jpg" alt="Alejandro Fernández - Artista" class="artist-photo" loading="lazy">
+                <div class="artist-info">
+                    <h3>Alejandro Fernández</h3>
+                    <p class="artist-role">Artista Principal · Fundador</p>
+                    <p>Especialista en realismo, blackwork y diseños personalizados. Cada proyecto es tratado como una
+                        pieza de arte única, combinando técnica precisa con visión artística para crear tatuajes que
+                        trascienden el tiempo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="glow-line"></div>
+
+    <!-- ══════ TESTIMONIALS ══════ -->
+    <section class="testimonials section" id="testimonials">
+        <div class="container">
+            <h2 class="section-title reveal"><span>Lo que dicen nuestros clientes</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">La satisfacción de nuestros clientes es nuestra mejor
+                referencia</p>
+
+            <div class="testimonials-slider reveal reveal-delay-2">
+                <div class="testimonials-track" id="testimonials-track">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">Increíble experiencia. Alejandro capturó exactamente lo que tenía en
+                            mente. El nivel de detalle en mi tatuaje es impresionante. 100% recomendado.</p>
+                        <div class="testimonial-author">
+                            <div>
+                                <div class="testimonial-name">Santiago M.</div>
+                                <div class="testimonial-tattoo">Tatuaje Realismo · Brazo</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">Mi segundo tatuaje con Feilez_On y definitivamente no será el
+                            último. El estudio es impecable, el trato es profesional y el resultado es brutal.</p>
+                        <div class="testimonial-author">
+                            <div>
+                                <div class="testimonial-name">Valentina R.</div>
+                                <div class="testimonial-tattoo">Diseño Personalizado · Espalda</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">Era mi primer tatuaje y estaba nervioso, pero desde el momento en
+                            que llegué me sentí en confianza. El resultado superó todas mis expectativas.</p>
+                        <div class="testimonial-author">
+                            <div>
+                                <div class="testimonial-name">Carlos D.</div>
+                                <div class="testimonial-tattoo">Blackwork · Pierna</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">La atención al detalle es lo que diferencia a Feilez_On. Cada línea,
+                            cada sombra, está pensada para crear algo único. Arte puro sobre la piel.</p>
+                        <div class="testimonial-author">
+                            <div>
+                                <div class="testimonial-name">Andrea L.</div>
+                                <div class="testimonial-tattoo">Minimalista · Muñeca</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-controls reveal">
+                <button class="slider-btn" id="slider-prev">◀</button>
+                <button class="slider-btn" id="slider-next">▶</button>
+            </div>
+            <div class="slider-dots" id="slider-dots"></div>
+        </div>
+    </section>
+
+    <div class="glow-line"></div>
+
+    <!-- ══════ FOOTER ══════ -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="nav-logo">FEILEZ_ON</a>
+                    <p>Estudio de tatuajes premium. Transformamos tus ideas en arte permanente con pasión, precisión y
+                        profesionalismo.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="TikTok">🎵</a>
+                        <a href="https://wa.me/573053793500" target="_blank" aria-label="WhatsApp">💬</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>NAVEGACIÓN</h4>
+                    <a href="#home">Inicio</a>
+                    <a href="#portfolio">Portafolio</a>
+                    <a href="#about">Nosotros</a>
+                    <a href="#testimonials">Reseñas</a>
+                    <a href="#booking">Reservar Cita</a>
+                </div>
+                <div class="footer-col">
+                    <h4>ESTILOS</h4>
+                    <a href="#portfolio">Realismo</a>
+                    <a href="#portfolio">Blackwork</a>
+                    <a href="#portfolio">Minimalista</a>
+                    <a href="#portfolio">Tradicional</a>
+                    <a href="#portfolio">Personalizado</a>
+                </div>
+                <div class="footer-col">
+                    <h4>CONTACTO</h4>
+                    <a href="https://wa.me/573053793500" target="_blank">WhatsApp</a>
+                    <a href="mailto:feilezOn@gmail.com">Email</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Feilez_On — Todos los derechos reservados. Hecho con 🖤 y tinta.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ══════ WHATSAPP FLOAT ══════ -->
+    <div class="whatsapp-float" id="whatsapp-float">
+        <span class="whatsapp-tooltip">Agendar por WhatsApp</span>
+        <a href="https://wa.me/573053793500?text=Hola%20Feilez_On%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20para%20un%20tatuaje.%20%F0%9F%96%8A%EF%B8%8F"
+            class="whatsapp-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
+            💬
+        </a>
+        <span class="whatsapp-ring"></span>
+    </div>
+
+    <!-- ══════ CHATBOT ══════ -->
+    <div class="chatbot-toggle" id="chatbot-toggle" title="Asistente de Tatuajes">🤖</div>
+
+    <div class="chatbot-window" id="chatbot-window">
+        <div class="chatbot-header">
+            <div class="chatbot-header-info">
+                <div class="chatbot-avatar">🤖</div>
+                <div class="chatbot-header-text">
+                    <h4>Asistente Feilez_On</h4>
+                    <span>● En línea</span>
+                </div>
+            </div>
+            <span class="chatbot-close" id="chatbot-close">✕</span>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages"></div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbot-input" placeholder="Escribe tu pregunta...">
+            <button id="chatbot-send">➤</button>
+        </div>
+    </div>
+
+    <!-- ══════ LIGHTBOX ══════ -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">✕</span>
+        <span class="lightbox-nav lightbox-prev" id="lightbox-prev">◀</span>
+        <span class="lightbox-nav lightbox-next" id="lightbox-next">▶</span>
+        <img src="" alt="Tattoo Zoom" id="lightbox-img">
+    </div>
+
+    <!-- ══════ CONFIRMATION MODAL ══════ -->
+    <div class="confirmation-modal" id="confirmation-modal">
+        <div class="confirmation-content">
+            <div class="confirmation-icon">✅</div>
+            <h2>¡Cita Confirmada!</h2>
+            <p style="color:var(--text-secondary);">Te hemos enviado los detalles por WhatsApp</p>
+            <div class="confirmation-details" id="confirmation-details"></div>
+            <a href="https://wa.me/573053793500?text=Hola%2C%20acabo%20de%20agendar%20mi%20cita%20en%20la%20web.%20%F0%9F%96%8A%EF%B8%8F"
+                target="_blank" class="btn btn-primary" style="width:100%; margin-top:var(--space-md);">Confirmar por
+                WhatsApp ✓</a>
+            <button class="btn btn-ghost" id="close-confirmation" style="margin-top:var(--space-sm);">Cerrar</button>
+        </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>

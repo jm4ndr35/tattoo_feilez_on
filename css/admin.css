@@ -1,0 +1,347 @@
+/* ═══════════════════════════════════════════
+   FEILEZ_ON — Admin Panel Styles
+   ═══════════════════════════════════════════ */
+
+/* ── Login ── */
+.admin-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary);
+    padding: var(--space-xl);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    padding: var(--space-2xl);
+    text-align: center;
+}
+
+.login-logo {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-sm);
+}
+
+.login-card h2 {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h2);
+    letter-spacing: 3px;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xl);
+}
+
+/* ── Header ── */
+.admin-header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: var(--space-md) 0;
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+}
+
+/* ── Tabs ── */
+.admin-tabs {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-lg) 0;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-tab {
+    padding: 10px 24px;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-small);
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    transition: all var(--duration-fast);
+}
+
+.admin-tab:hover {
+    color: var(--text-primary);
+    background: var(--bg-glass-light);
+}
+
+.admin-tab.active {
+    background: var(--accent-cyan-dim);
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+}
+
+/* ── Panels ── */
+.admin-content {
+    padding: var(--space-2xl) var(--space-lg);
+}
+
+.admin-panel {
+    display: none;
+}
+
+.admin-panel.active {
+    display: block;
+    animation: fadeIn 0.3s var(--ease-out);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.panel-header h2 {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h2);
+    letter-spacing: 2px;
+}
+
+.panel-actions select {
+    padding: 8px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: var(--fs-small);
+}
+
+/* ── Appointments ── */
+.appointment-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-md);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-md);
+    align-items: start;
+    transition: border-color var(--duration-fast);
+}
+
+.appointment-card:hover {
+    border-color: var(--border-glow);
+}
+
+.appointment-info h4 {
+    font-size: var(--fs-body);
+    margin-bottom: var(--space-xs);
+}
+
+.appointment-info p {
+    font-size: var(--fs-small);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xs);
+}
+
+.appointment-meta {
+    display: flex;
+    gap: var(--space-lg);
+    margin-top: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.appointment-meta span {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.appointment-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.status-pendiente {
+    background: rgba(255, 193, 7, 0.15);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.status-confirmada {
+    background: rgba(0, 240, 255, 0.15);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.status-completada {
+    background: rgba(37, 211, 102, 0.15);
+    color: #25d366;
+    border: 1px solid rgba(37, 211, 102, 0.3);
+}
+
+.status-cancelada {
+    background: rgba(255, 68, 68, 0.15);
+    color: #ff4444;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+.action-btn {
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all var(--duration-fast);
+}
+
+.action-btn.confirm {
+    border: 1px solid var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.action-btn.confirm:hover {
+    background: var(--accent-cyan-dim);
+}
+
+.action-btn.cancel {
+    border: 1px solid #ff4444;
+    color: #ff4444;
+}
+
+.action-btn.cancel:hover {
+    background: rgba(255, 68, 68, 0.1);
+}
+
+.action-btn.complete {
+    border: 1px solid #25d366;
+    color: #25d366;
+}
+
+.action-btn.complete:hover {
+    background: rgba(37, 211, 102, 0.1);
+}
+
+/* ── Gallery Admin ── */
+.admin-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--space-md);
+}
+
+.admin-gallery-item {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 1;
+    border: 1px solid var(--border-subtle);
+}
+
+.admin-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-gallery-item .delete-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 68, 68, 0.9);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity var(--duration-fast);
+    cursor: pointer;
+}
+
+.admin-gallery-item:hover .delete-btn {
+    opacity: 1;
+}
+
+/* ── Schedule ── */
+.schedule-config {
+    max-width: 600px;
+}
+
+.schedule-day {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md);
+    border-bottom: 1px solid var(--border-subtle);
+    gap: var(--space-md);
+}
+
+.schedule-day label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--fs-body);
+    cursor: pointer;
+    min-width: 120px;
+}
+
+.schedule-day input[type="checkbox"] {
+    accent-color: var(--accent-cyan);
+    width: 18px;
+    height: 18px;
+}
+
+.schedule-hours {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--fs-small);
+    color: var(--text-secondary);
+}
+
+.schedule-hours input[type="time"] {
+    padding: 6px 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: var(--fs-small);
+}
+
+/* ── Responsive Admin ── */
+@media (max-width: 640px) {
+    .admin-tabs {
+        flex-wrap: wrap;
+    }
+
+    .appointment-card {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .schedule-day {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
