@@ -22,9 +22,7 @@ const tattooData = [
     { src: '/IMG/photo115.jpg', category: 'personalizado', title: 'Tatuaje 20' },
     { src: '/IMG/photo117.jpg', category: 'realismo', title: 'Tatuaje 21' },
     { src: '/IMG/photo119.jpg', category: 'blackwork', title: 'Tatuaje 22' },
-    { src: '/IMG/photo123.jpg', category: 'personalizado', title: 'Tatuaje 24' },
-    { src: '/IMG/photo120.jpg', category: 'realismo', title: 'Tatuaje 26' },
-    { src: '/IMG/photo122.jpg', category: 'blackwork', title: 'Tatuaje 28' }
+    { src: '/IMG/photo123.jpg', category: 'personalizado', title: 'Tatuaje 24' }
 ];
 
 let currentFilter = 'all';
