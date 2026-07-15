@@ -3,26 +3,28 @@
    ═══════════════════════════════════════════ */
 
 const tattooData = [
-    { src: './IMG/photo76.jpg', category: 'realismo', title: 'Tatuaje 1' },
-    { src: './IMG/photo77.jpg', category: 'blackwork', title: 'Tatuaje 2' },
-    { src: './IMG/photo80.jpg', category: 'minimalista', title: 'Tatuaje 3' },
-    { src: './IMG/photo82.jpg', category: 'personalizado', title: 'Tatuaje 4' },
-    { src: './IMG/photo84.jpg', category: 'realismo', title: 'Tatuaje 5' },
-    { src: './IMG/photo86.jpg', category: 'blackwork', title: 'Tatuaje 6' },
-    { src: './IMG/photo88.jpg', category: 'minimalista', title: 'Tatuaje 7' },
-    { src: './IMG/photo89.jpg', category: 'personalizado', title: 'Tatuaje 8' },
-    { src: './IMG/photo91.jpg', category: 'realismo', title: 'Tatuaje 9' },
-    { src: './IMG/photo99.jpg', category: 'personalizado', title: 'Tatuaje 12' },
-    { src: './IMG/photo100.jpg', category: 'realismo', title: 'Tatuaje 13' },
-    { src: './IMG/photo102.jpg', category: 'blackwork', title: 'Tatuaje 14' },
-    { src: './IMG/photo105.jpg', category: 'minimalista', title: 'Tatuaje 15' },
-    { src: './IMG/photo107.jpg', category: 'personalizado', title: 'Tatuaje 16' },
-    { src: './IMG/photo108.jpg', category: 'realismo', title: 'Tatuaje 17' },
-    { src: './IMG/photo112.jpg', category: 'minimalista', title: 'Tatuaje 19' },
-    { src: './IMG/photo115.jpg', category: 'personalizado', title: 'Tatuaje 20' },
-    { src: './IMG/photo117.jpg', category: 'realismo', title: 'Tatuaje 21' },
-    { src: './IMG/photo119.jpg', category: 'blackwork', title: 'Tatuaje 22' },
-    { src: './IMG/photo123.jpg', category: 'personalizado', title: 'Tatuaje 24' }
+    { src: '/IMG/photo76.jpg', category: 'realismo', title: 'Tatuaje 1' },
+    { src: '/IMG/photo77.jpg', category: 'blackwork', title: 'Tatuaje 2' },
+    { src: '/IMG/photo80.jpg', category: 'minimalista', title: 'Tatuaje 3' },
+    { src: '/IMG/photo82.jpg', category: 'personalizado', title: 'Tatuaje 4' },
+    { src: '/IMG/photo84.jpg', category: 'realismo', title: 'Tatuaje 5' },
+    { src: '/IMG/photo86.jpg', category: 'blackwork', title: 'Tatuaje 6' },
+    { src: '/IMG/photo88.jpg', category: 'minimalista', title: 'Tatuaje 7' },
+    { src: '/IMG/photo89.jpg', category: 'personalizado', title: 'Tatuaje 8' },
+    { src: '/IMG/photo91.jpg', category: 'realismo', title: 'Tatuaje 9' },
+    { src: '/IMG/photo99.jpg', category: 'personalizado', title: 'Tatuaje 12' },
+    { src: '/IMG/photo100.jpg', category: 'realismo', title: 'Tatuaje 13' },
+    { src: '/IMG/photo102.jpg', category: 'blackwork', title: 'Tatuaje 14' },
+    { src: '/IMG/photo105.jpg', category: 'minimalista', title: 'Tatuaje 15' },
+    { src: '/IMG/photo107.jpg', category: 'personalizado', title: 'Tatuaje 16' },
+    { src: '/IMG/photo108.jpg', category: 'realismo', title: 'Tatuaje 17' },
+    { src: '/IMG/photo112.jpg', category: 'minimalista', title: 'Tatuaje 19' },
+    { src: '/IMG/photo115.jpg', category: 'personalizado', title: 'Tatuaje 20' },
+    { src: '/IMG/photo117.jpg', category: 'realismo', title: 'Tatuaje 21' },
+    { src: '/IMG/photo119.jpg', category: 'blackwork', title: 'Tatuaje 22' },
+    { src: '/IMG/photo123.jpg', category: 'personalizado', title: 'Tatuaje 24' },
+    { src: '/IMG/photo120.jpg', category: 'realismo', title: 'Tatuaje 26' },
+    { src: '/IMG/photo122.jpg', category: 'blackwork', title: 'Tatuaje 28' }
 ];
 
 let currentFilter = 'all';
